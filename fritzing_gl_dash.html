@@ -1,0 +1,838 @@
+
+<style>
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:0}
+.tab{padding:8px 14px;font-size:12px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;user-select:none;white-space:nowrap}
+.tab.on{color:var(--text-accent);border-bottom-color:var(--text-accent);font-weight:500}
+.pnl{display:none}.pnl.on{display:block;padding:10px 0}
+.tip{font-size:11px;color:var(--text-secondary);margin-top:8px;padding:6px 10px;border-left:2px solid var(--border-accent);background:var(--bg-accent);border-radius:0 4px 4px 0;line-height:1.6}
+</style>
+<h2 class="sr-only">Diagrama pictórico estilo Fritzing dos três módulos do GL-Dash: Central Elétrica, Cockpit e PCB Hall, com componentes ilustrados e fios coloridos</h2>
+<div class="tabs">
+  <div class="tab on" onclick="sw(0)">① Central elétrica</div>
+  <div class="tab" onclick="sw(1)">② Cockpit</div>
+  <div class="tab" onclick="sw(2)">③ PCB Hall</div>
+</div>
+
+<!-- ═══════════ CENTRAL ═══════════ -->
+<div class="pnl on" id="p0">
+<svg width="100%" viewBox="0 0 680 820" role="img">
+<title>Diagrama pictórico da Central Elétrica — estilo Fritzing</title>
+<desc>Ilustração realista mostrando cada componente da Central Elétrica com fios coloridos conectando: KRE1, fusível, 1N5408, LM2596, capacitores, PC817, resistores, diodo e Arduino Nano</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <!-- Padrão de furos da placa perfurada -->
+  <pattern id="ph" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="5" r="1.2" fill="#8B7040" opacity="0.4"/>
+  </pattern>
+</defs>
+
+<!-- ── Placa de fenolite ── -->
+<rect x="10" y="10" width="490" height="800" rx="8" fill="#C8A84B" opacity="0.15"/>
+<rect x="10" y="10" width="490" height="800" rx="8" fill="url(#ph)"/>
+<rect x="10" y="10" width="490" height="800" rx="8" fill="none" stroke="#A08030" stroke-width="2"/>
+<text x="505" y="24" font-family="var(--font-sans)" font-size="10" fill="var(--text-secondary)">CENTRAL ELÉTRICA</text>
+<text x="505" y="36" font-family="var(--font-sans)" font-size="9" fill="var(--text-muted)">placa perfurada ~8×10 cm</text>
+
+<!-- ══════════════════════════════
+     TRILHAS PRINCIPAIS
+══════════════════════════════ -->
+<!-- Trilha +5V (vermelha, topo) -->
+<rect x="16" y="14" width="478" height="7" rx="3" fill="#DC2626" opacity="0.9"/>
+<text x="500" y="20" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="#DC2626">+5V</text>
+
+<!-- Trilha GND limpo (preta, base) -->
+<rect x="16" y="798" width="478" height="7" rx="3" fill="#1F2937" opacity="0.9"/>
+<text x="500" y="804" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="#374151">GND</text>
+
+<!-- Trilha GND sujo (vermelho escuro, tracejada, col esquerda) -->
+<rect x="16" y="540" width="160" height="5" rx="2" fill="#7F1D1D" opacity="0.8"/>
+<text x="178" y="546" font-family="var(--font-sans)" font-size="8" fill="#7F1D1D">GND sujo</text>
+
+<!-- ══════════════════════════════
+     KRE1 — ENTRADA 12V
+══════════════════════════════ -->
+<!-- corpo plástico verde do borne -->
+<rect x="20" y="60" width="70" height="50" rx="4" fill="#1A5C38"/>
+<rect x="24" y="64" width="28" height="38" rx="3" fill="#0F3D24"/>
+<rect x="58" y="64" width="28" height="38" rx="3" fill="#0F3D24"/>
+<!-- parafusos -->
+<circle cx="38" cy="76" r="6" fill="#C0C0C0"/><line x1="33" y1="76" x2="43" y2="76" stroke="#888" stroke-width="1.5"/><line x1="38" y1="71" x2="38" y2="81" stroke="#888" stroke-width="1.5"/>
+<circle cx="72" cy="76" r="6" fill="#C0C0C0"/><line x1="67" y1="76" x2="77" y2="76" stroke="#888" stroke-width="1.5"/><line x1="72" y1="71" x2="72" y2="81" stroke="#888" stroke-width="1.5"/>
+<!-- rótulos pino -->
+<text x="38" y="96" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">+</text>
+<text x="72" y="96" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">−</text>
+<text x="55" y="50" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">KRE1</text>
+<text x="55" y="60" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">entrada 12V</text>
+<!-- fio vermelho KRE1+ → fusível -->
+<path d="M38 110 L38 130" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<!-- fio preto KRE1− → GND sujo -->
+<path d="M72 110 L72 540" fill="none" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,3"/>
+
+<!-- ══════════════════════════════
+     FUSÍVEL 2A
+══════════════════════════════ -->
+<!-- corpo cilíndrico do fusível -->
+<rect x="24" y="130" width="52" height="20" rx="10" fill="#E5E7EB"/>
+<rect x="34" y="130" width="32" height="20" rx="2" fill="#D1D5DB"/>
+<!-- filamento interno (visível) -->
+<line x1="44" y1="140" x2="56" y2="140" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2,1"/>
+<!-- tampas metálicas -->
+<rect x="24" y="132" width="12" height="16" rx="6" fill="#9CA3AF"/>
+<rect x="64" y="132" width="12" height="16" rx="6" fill="#9CA3AF"/>
+<text x="50" y="165" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">Fusível 2A</text>
+<!-- fio vermelho fusível → LM2596 -->
+<path d="M72 140 L120 140" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<!-- fio +12V de cima (entra pelo KRE1) -->
+<path d="M36 130 L36 18" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="36" cy="18" r="4" fill="#F97316"/>
+<text x="38" y="14" font-family="var(--font-sans)" font-size="8" fill="#F97316">12V</text>
+
+<!-- ══════════════════════════════
+     1N5408 anti-inversão
+══════════════════════════════ -->
+<!-- corpo do diodo: cilindro com faixa -->
+<rect x="120" y="128" width="56" height="24" rx="12" fill="#2D2D2D"/>
+<!-- faixa catodo (prata) -->
+<rect x="160" y="128" width="10" height="24" rx="2" fill="#C0C0C0"/>
+<text x="148" y="142" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">1N5408</text>
+<!-- pernas -->
+<line x1="120" y1="140" x2="108" y2="140" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="176" y1="140" x2="190" y2="140" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<text x="148" y="162" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">anti-inversão</text>
+<!-- seta indicando direção (catodo → LM2596) -->
+<text x="178" y="135" font-family="var(--font-sans)" font-size="10" fill="#DC2626">▶</text>
+<text x="158" y="175" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-muted)">faixa = catodo</text>
+<!-- fio para LM2596 -->
+<path d="M190 140 L220 140" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+
+<!-- ══════════════════════════════
+     LM2596 Step-Down
+══════════════════════════════ -->
+<!-- dissipador (azul) -->
+<rect x="218" y="110" width="100" height="80" rx="4" fill="#1D4ED8" opacity="0.15" stroke="#1D4ED8" stroke-width="0.5"/>
+<!-- PCB do módulo -->
+<rect x="220" y="112" width="96" height="76" rx="3" fill="#1B4332"/>
+<!-- trimpot circular -->
+<circle cx="300" cy="142" r="14" fill="#065F46"/>
+<circle cx="300" cy="142" r="10" fill="#0F766E"/>
+<line x1="300" y1="132" x2="300" y2="142" stroke="white" stroke-width="1.5"/>
+<!-- chip LM2596 -->
+<rect x="228" y="128" width="50" height="28" rx="2" fill="#111827"/>
+<text x="253" y="145" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">LM2596</text>
+<!-- pinos -->
+<text x="228" y="125" font-family="var(--font-sans)" font-size="7" fill="#60A5FA">IN+</text>
+<text x="248" y="125" font-family="var(--font-sans)" font-size="7" fill="#60A5FA">IN−</text>
+<text x="228" y="196" font-family="var(--font-sans)" font-size="7" fill="#34D399">OUT+</text>
+<text x="260" y="196" font-family="var(--font-sans)" font-size="7" fill="#34D399">OUT−</text>
+<text x="320" y="165" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">trimpot</text>
+<text x="320" y="175" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">5.00V</text>
+<text x="268" y="206" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">LM2596 Step-Down</text>
+<!-- IN+ → recebe fio do 1N5408 -->
+<line x1="232" y1="112" x2="232" y2="102" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<!-- IN− → GND -->
+<line x1="252" y1="112" x2="252" y2="100" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="252" y1="100" x2="252" y2="18" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4,3" opacity="0.5"/>
+<!-- OUT+ → trilha +5V -->
+<line x1="232" y1="188" x2="232" y2="220" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<path d="M232 220 L232 18" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+<circle cx="232" cy="18" r="5" fill="#DC2626"/>
+<!-- OUT− → GND -->
+<line x1="266" y1="188" x2="266" y2="800" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,3" opacity="0.4"/>
+
+<!-- ══════════════════════════════
+     Capacitor 470µF (filtro entrada)
+══════════════════════════════ -->
+<!-- corpo cilíndrico eletrolítico -->
+<rect x="130" y="185" width="28" height="60" rx="14" fill="#1F2937"/>
+<!-- topo -->
+<rect x="130" y="185" width="28" height="14" rx="7" fill="#374151"/>
+<!-- riscas de polaridade -->
+<line x1="134" y1="186" x2="134" y2="196" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="140" y1="186" x2="140" y2="196" stroke="#E5E7EB" stroke-width="1"/>
+<!-- sinal + -->
+<text x="144" y="192" font-family="var(--font-sans)" font-size="10" fill="white">+</text>
+<text x="144" y="215" font-family="var(--font-sans)" font-size="8" fill="white">470µF</text>
+<text x="144" y="226" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">25V</text>
+<!-- perna + e − -->
+<line x1="140" y1="185" x2="140" y2="168" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150" y1="245" x2="150" y2="270" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="140" y1="168" x2="220" y2="168" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+<text x="168" y="165" font-family="var(--font-sans)" font-size="8" fill="#DC2626">→ entrada LM2596</text>
+<!-- perna − → GND -->
+<line x1="150" y1="270" x2="150" y2="800" stroke="#1F2937" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.35"/>
+
+<!-- ══════════════════════════════
+     Capacitor 100nF (filtro saída)
+══════════════════════════════ -->
+<!-- cerâmico disco -->
+<ellipse cx="305" cy="215" rx="16" ry="12" fill="#F59E0B"/>
+<ellipse cx="305" cy="215" rx="12" ry="8" fill="#D97706"/>
+<text x="305" y="218" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">100nF</text>
+<!-- pernas -->
+<line x1="297" y1="227" x2="297" y2="250" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="313" y1="227" x2="313" y2="250" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<text x="305" y="262" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">saída LM2596</text>
+<!-- pernas → 5V e GND -->
+<line x1="297" y1="250" x2="297" y2="18" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.6"/>
+<circle cx="297" cy="18" r="3.5" fill="#DC2626"/>
+<line x1="313" y1="250" x2="313" y2="800" stroke="#1F2937" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.35"/>
+
+<!-- ══════════════════════════════
+     ZONA PC817 — separador visual
+══════════════════════════════ -->
+<rect x="14" y="290" width="480" height="300" rx="6" fill="none" stroke="#7C3AED" stroke-width="0.5" stroke-dasharray="8,4" opacity="0.6"/>
+<text x="18" y="304" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="#7C3AED">ZONA DE ISOLAMENTO — LADO SUJO (bobina) ⚡ | LADO LIMPO (Arduino) 🔒</text>
+<line x1="200" y1="298" x2="200" y2="586" stroke="#7C3AED" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+<text x="100" y="584" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#7C3AED">⚡ SUJO</text>
+<text x="340" y="584" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#059669">🔒 LIMPO</text>
+
+<!-- ══════════════════════════════
+     KRE2 — BOBINA
+══════════════════════════════ -->
+<rect x="20" y="310" width="70" height="50" rx="4" fill="#4C1D95"/>
+<rect x="24" y="314" width="28" height="38" rx="3" fill="#3B0764"/>
+<rect x="58" y="314" width="28" height="38" rx="3" fill="#3B0764"/>
+<circle cx="38" cy="326" r="6" fill="#C0C0C0"/><line x1="33" y1="326" x2="43" y2="326" stroke="#888" stroke-width="1.5"/><line x1="38" y1="321" x2="38" y2="331" stroke="#888" stroke-width="1.5"/>
+<circle cx="72" cy="326" r="6" fill="#C0C0C0"/><line x1="67" y1="326" x2="77" y2="326" stroke="#888" stroke-width="1.5"/><line x1="72" y1="321" x2="72" y2="331" stroke="#888" stroke-width="1.5"/>
+<text x="38" y="346" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">S</text>
+<text x="72" y="346" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">G</text>
+<text x="55" y="300" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">KRE2</text>
+<text x="55" y="310" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">sinal bobina</text>
+<!-- fio roxo sinal → R1 -->
+<path d="M38 360 L38 390 L120 390" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+<!-- fio GND sujo (vermelho escuro tracejado) -->
+<path d="M72 360 L72 542" fill="none" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5,3"/>
+<circle cx="72" cy="542" r="4" fill="#7F1D1D"/>
+
+<!-- ══════════════════════════════
+     TVS P6KE15A (em paralelo)
+══════════════════════════════ -->
+<!-- diodo TVS: menor que 1N4007, faixa prata -->
+<rect x="20" y="382" width="40" height="18" rx="9" fill="#374151"/>
+<rect x="46" y="382" width="8" height="18" rx="2" fill="#C0C0C0"/>
+<text x="40" y="395" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">TVS</text>
+<!-- pernas paralelas ao KRE2 -->
+<line x1="20" y1="391" x2="14" y2="391" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="60" y1="391" x2="72" y2="391" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="14" y1="391" x2="14" y2="326" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="3,2"/>
+<line x1="72" y1="391" x2="72" y2="342" stroke="#7F1D1D" stroke-width="1.5" stroke-dasharray="3,2"/>
+<text x="40" y="376" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">P6KE15A</text>
+<text x="40" y="412" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="var(--text-muted)">paralelo ‖ KRE2</text>
+
+<!-- ══════════════════════════════
+     R1 10kΩ 2W
+══════════════════════════════ -->
+<!-- resistor corpo bege/creme com faixas -->
+<rect x="118" y="382" width="64" height="18" rx="8" fill="#F5DEB3"/>
+<!-- faixas: marrom-preto-laranja-dourado (10k) -->
+<rect x="128" y="382" width="5" height="18" fill="#78350F" rx="1"/>
+<rect x="136" y="382" width="5" height="18" fill="#111827" rx="1"/>
+<rect x="144" y="382" width="5" height="18" fill="#EA580C" rx="1"/>
+<rect x="172" y="382" width="4" height="18" fill="#D4A017" rx="1"/>
+<!-- pernas -->
+<line x1="118" y1="391" x2="105" y2="391" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="182" y1="391" x2="195" y2="391" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<text x="150" y="375" text-anchor="middle" font-family="var(--font-sans)" font-size="8" font-weight="500" fill="var(--text-primary)">R1 — 10kΩ 2W</text>
+<text x="150" y="412" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">limita corrente</text>
+
+<!-- ══════════════════════════════
+     R2 1kΩ
+══════════════════════════════ -->
+<rect x="118" y="432" width="50" height="16" rx="8" fill="#F5DEB3"/>
+<rect x="126" y="432" width="4" height="16" fill="#78350F" rx="1"/>
+<rect x="133" y="432" width="4" height="16" fill="#111827" rx="1"/>
+<rect x="140" y="432" width="4" height="16" fill="#111827" rx="1"/>
+<rect x="158" y="432" width="4" height="16" fill="#D4A017" rx="1"/>
+<line x1="118" y1="440" x2="105" y2="440" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="168" y1="440" x2="180" y2="440" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<text x="143" y="426" text-anchor="middle" font-family="var(--font-sans)" font-size="8" font-weight="500" fill="var(--text-primary)">R2 — 1kΩ ¼W</text>
+<text x="143" y="460" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">protege LED do PC817</text>
+<!-- fio R1 → R2 (vertical) -->
+<path d="M195 391 L195 420 L180 420 L180 440" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+
+<!-- ══════════════════════════════
+     1N4007
+══════════════════════════════ -->
+<rect x="118" y="482" width="50" height="16" rx="8" fill="#2D2D2D"/>
+<rect x="152" y="482" width="8" height="16" rx="2" fill="#C0C0C0"/>
+<text x="143" y="494" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">1N4007</text>
+<line x1="118" y1="490" x2="105" y2="490" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="168" y1="490" x2="180" y2="490" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<text x="165" y="488" font-family="var(--font-sans)" font-size="9" fill="white">▶</text>
+<text x="143" y="474" text-anchor="middle" font-family="var(--font-sans)" font-size="8" font-weight="500" fill="var(--text-primary)">1N4007</text>
+<text x="143" y="510" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">anti-reverso</text>
+<!-- fio R2 → 1N4007 -->
+<path d="M180 440 L180 482" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+
+<!-- ══════════════════════════════
+     PC817 DIP-4 (chip)
+══════════════════════════════ -->
+<!-- corpo IC preto -->
+<rect x="218" y="390" width="80" height="80" rx="4" fill="#111827"/>
+<!-- entalhe de orientação (meia-lua) -->
+<path d="M258 390 A10 10 0 0 0 278 390" fill="#1F2937"/>
+<!-- pinos -->
+<rect x="210" y="406" width="8" height="4" rx="1" fill="#9CA3AF"/>
+<rect x="210" y="422" width="8" height="4" rx="1" fill="#9CA3AF"/>
+<rect x="298" y="406" width="8" height="4" rx="1" fill="#9CA3AF"/>
+<rect x="298" y="422" width="8" height="4" rx="1" fill="#9CA3AF"/>
+<!-- rótulos pinos -->
+<text x="208" y="410" text-anchor="end" font-family="var(--font-sans)" font-size="8" fill="#A78BFA">1·A</text>
+<text x="208" y="426" text-anchor="end" font-family="var(--font-sans)" font-size="8" fill="#A78BFA">2·K</text>
+<text x="310" y="410" font-family="var(--font-sans)" font-size="8" fill="#6EE7B7">4·E</text>
+<text x="310" y="426" font-family="var(--font-sans)" font-size="8" fill="#6EE7B7">3·C</text>
+<text x="258" y="438" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="white">PC817</text>
+<text x="258" y="452" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#9CA3AF">optoacoplador</text>
+<text x="258" y="476" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#6B7280">DIP-4</text>
+<!-- pino 1 (anodo) ← 1N4007 catodo -->
+<path d="M180 490 L210 490 L210 408" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+<!-- pino 2 (catodo) → GND sujo -->
+<path d="M210 424 L80 424 L80 542" fill="none" stroke="#7F1D1D" stroke-width="2" stroke-linecap="round" stroke-dasharray="5,3"/>
+<!-- pino 3 (coletor) → GND limpo -->
+<path d="M306 424 L360 424 L360 800" fill="none" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.6"/>
+<!-- pino 4 (emissor) → NÓ (R3 + D2) -->
+<path d="M306 408 L340 408" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<!-- NÓ de junção (círculo amarelo) -->
+<circle cx="342" cy="408" r="7" fill="#FCD34D" stroke="#92400E" stroke-width="1.5"/>
+<text x="342" y="412" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#92400E">NÓ</text>
+
+<!-- ══════════════════════════════
+     R3 10kΩ pull-up (crítico!)
+══════════════════════════════ -->
+<rect x="360" y="384" width="60" height="16" rx="8" fill="#F5DEB3"/>
+<rect x="368" y="384" width="4" height="16" fill="#78350F" rx="1"/>
+<rect x="375" y="384" width="4" height="16" fill="#111827" rx="1"/>
+<rect x="382" y="384" width="4" height="16" fill="#EA580C" rx="1"/>
+<rect x="408" y="384" width="4" height="16" fill="#D4A017" rx="1"/>
+<line x1="360" y1="392" x2="349" y2="408" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+<line x1="420" y1="392" x2="420" y2="18" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,3"/>
+<circle cx="420" cy="18" r="5" fill="#DC2626"/>
+<text x="390" y="378" text-anchor="middle" font-family="var(--font-sans)" font-size="8" font-weight="500" fill="#DC2626">R3 — 10kΩ pull-up ← CRÍTICO</text>
+<text x="390" y="412" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">sem ele D2 flutua!</text>
+<!-- fio nó → D2 -->
+<path d="M349 408 L349 620" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,3"/>
+<text x="352" y="570" font-family="var(--font-sans)" font-size="9" fill="#8B5CF6">→ D2</text>
+
+<!-- ══════════════════════════════
+     ARDUINO NANO
+══════════════════════════════ -->
+<!-- PCB azul do Nano -->
+<rect x="220" y="610" width="220" height="160" rx="6" fill="#1D4ED8" opacity="0.15" stroke="#1D4ED8" stroke-width="1.5"/>
+<rect x="224" y="614" width="212" height="152" rx="4" fill="#1B4332"/>
+<!-- chip ATmega328P -->
+<rect x="290" y="650" width="80" height="50" rx="2" fill="#111827"/>
+<text x="330" y="673" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">ATmega</text>
+<text x="330" y="685" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">328P</text>
+<!-- chip USB -->
+<rect x="250" y="660" width="30" height="20" rx="2" fill="#374151"/>
+<text x="265" y="674" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">USB</text>
+<!-- pinos esquerda (lado D) -->
+<g font-family="var(--font-sans)" font-size="8">
+<text x="218" y="630" text-anchor="end" fill="#60A5FA">D2</text>
+<text x="218" y="645" text-anchor="end" fill="#9CA3AF">D3</text>
+<text x="218" y="660" text-anchor="end" fill="#9CA3AF">D4</text>
+<text x="218" y="675" text-anchor="end" fill="#9CA3AF">D5</text>
+<text x="218" y="690" text-anchor="end" fill="#9CA3AF">D6</text>
+<text x="218" y="705" text-anchor="end" fill="#9CA3AF">D7</text>
+<text x="218" y="720" text-anchor="end" fill="#DC2626">5V</text>
+<text x="218" y="735" text-anchor="end" fill="#374151">GND</text>
+<text x="218" y="750" text-anchor="end" fill="#374151">GND</text>
+</g>
+<!-- pinos direita (lado A) -->
+<g font-family="var(--font-sans)" font-size="8" text-anchor="start">
+<text x="448" y="650" fill="#34D399">A0</text>
+<text x="448" y="665" fill="#34D399">A1</text>
+<text x="448" y="680" fill="#34D399">A2</text>
+<text x="448" y="695" fill="#34D399">A3</text>
+<text x="448" y="710" fill="#60A5FA">A4 SDA</text>
+<text x="448" y="725" fill="#60A5FA">A5 SCL</text>
+<text x="448" y="740" fill="#9CA3AF">A6</text>
+<text x="448" y="755" fill="#9CA3AF">A7</text>
+</g>
+<!-- pinos físicos (traços) -->
+<g stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round">
+<line x1="222" y1="627" x2="224" y2="627"/><line x1="222" y1="642" x2="224" y2="642"/>
+<line x1="222" y1="657" x2="224" y2="657"/><line x1="222" y1="672" x2="224" y2="672"/>
+<line x1="222" y1="687" x2="224" y2="687"/><line x1="222" y1="702" x2="224" y2="702"/>
+<line x1="222" y1="717" x2="224" y2="717"/><line x1="222" y1="732" x2="224" y2="732"/>
+<line x1="222" y1="747" x2="224" y2="747"/>
+<line x1="434" y1="647" x2="436" y2="647"/><line x1="434" y1="662" x2="436" y2="662"/>
+<line x1="434" y1="677" x2="436" y2="677"/><line x1="434" y1="692" x2="436" y2="692"/>
+<line x1="434" y1="707" x2="436" y2="707"/><line x1="434" y1="722" x2="436" y2="722"/>
+<line x1="434" y1="737" x2="436" y2="737"/><line x1="434" y1="752" x2="436" y2="752"/>
+</g>
+<text x="330" y="785" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">Arduino Nano</text>
+
+<!-- fio D2 ← sinal PC817 (roxo tracejado) -->
+<path d="M349 620 L349 610 L222 610 L222 627" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,3"/>
+<!-- fio 5V → Nano -->
+<path d="M222 717 L200 717 L200 18" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,3"/>
+<circle cx="200" cy="18" r="4" fill="#DC2626"/>
+<!-- fio GND → Nano -->
+<path d="M222 732 L210 732 L210 800" fill="none" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.6"/>
+<circle cx="210" cy="800" r="3.5" fill="#1F2937"/>
+
+<!-- ══════════════════════════════
+     KRE3 e KRE4 (saídas)
+══════════════════════════════ -->
+<!-- KRE3 câmbio -->
+<rect x="460" y="300" width="22" height="130" rx="4" fill="#1A5C38"/>
+<text x="471" y="295" text-anchor="middle" font-family="var(--font-sans)" font-size="8" font-weight="500" fill="var(--text-primary)">KRE3</text>
+<text x="471" y="305" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="var(--text-secondary)">câmbio</text>
+<g fill="#1F2937">
+<rect x="462" y="304" width="18" height="16" rx="2"/><text x="471" y="315" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">5V</text>
+<rect x="462" y="322" width="18" height="16" rx="2"/><text x="471" y="333" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">G</text>
+<rect x="462" y="340" width="18" height="16" rx="2"/><text x="471" y="351" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">H0</text>
+<rect x="462" y="358" width="18" height="16" rx="2"/><text x="471" y="369" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">H3</text>
+<rect x="462" y="376" width="18" height="16" rx="2"/><text x="471" y="387" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">H1</text>
+<rect x="462" y="394" width="18" height="16" rx="2"/><text x="471" y="405" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">H2</text>
+</g>
+<!-- fios KRE3 → A0-A3 -->
+<line x1="460" y1="348" x2="436" y2="650" stroke="#34D399" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="460" y1="366" x2="436" y2="665" stroke="#34D399" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="460" y1="384" x2="436" y2="680" stroke="#34D399" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="460" y1="402" x2="436" y2="695" stroke="#34D399" stroke-width="2" stroke-dasharray="5,3"/>
+<!-- fio 5V → KRE3 -->
+<line x1="460" y1="312" x2="440" y2="312" stroke="#DC2626" stroke-width="2.5"/>
+<line x1="440" y1="312" x2="440" y2="18" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2" opacity="0.6"/>
+<circle cx="440" cy="18" r="3.5" fill="#DC2626"/>
+
+<!-- KRE4 cockpit -->
+<rect x="460" y="450" width="22" height="90" rx="4" fill="#1A5C38"/>
+<text x="471" y="445" text-anchor="middle" font-family="var(--font-sans)" font-size="8" font-weight="500" fill="var(--text-primary)">KRE4</text>
+<text x="471" y="455" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="var(--text-secondary)">cockpit</text>
+<g fill="#1F2937">
+<rect x="462" y="454" width="18" height="16" rx="2"/><text x="471" y="465" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">5V</text>
+<rect x="462" y="472" width="18" height="16" rx="2"/><text x="471" y="483" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">G</text>
+<rect x="462" y="490" width="18" height="16" rx="2"/><text x="471" y="501" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">SDA</text>
+<rect x="462" y="508" width="18" height="16" rx="2"/><text x="471" y="519" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">SCL</text>
+</g>
+<!-- fios KRE4 → A4/A5 -->
+<line x1="460" y1="498" x2="436" y2="710" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="460" y1="516" x2="436" y2="725" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5,3"/>
+<!-- 5V → KRE4 -->
+<line x1="460" y1="462" x2="450" y2="462" stroke="#DC2626" stroke-width="2.5"/>
+<line x1="450" y1="462" x2="450" y2="18" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.4"/>
+
+<!-- ══════════════════════════════
+     LEGENDA
+══════════════════════════════ -->
+<rect x="505" y="60" width="172" height="200" rx="6" fill="var(--surface-1)" stroke="var(--border)" stroke-width="0.5" opacity="0.9"/>
+<text x="591" y="78" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">Legenda dos fios</text>
+<g font-family="var(--font-sans)" font-size="10">
+<line x1="514" y1="94" x2="534" y2="94" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/><text x="538" y="98" fill="var(--text-primary)">+5V / saída regulada</text>
+<line x1="514" y1="114" x2="534" y2="114" stroke="#F97316" stroke-width="3" stroke-linecap="round"/><text x="538" y="118" fill="var(--text-primary)">+12V entrada carro</text>
+<line x1="514" y1="134" x2="534" y2="134" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/><text x="538" y="138" fill="var(--text-primary)">GND limpo</text>
+<line x1="514" y1="154" x2="534" y2="154" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5,3"/><text x="538" y="158" fill="var(--text-primary)">GND sujo (bobina)</text>
+<line x1="514" y1="174" x2="534" y2="174" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/><text x="538" y="178" fill="var(--text-primary)">sinal opto (sujo)</text>
+<line x1="514" y1="194" x2="534" y2="194" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,3"/><text x="538" y="198" fill="var(--text-primary)">sinal D2 (limpo)</text>
+<line x1="514" y1="214" x2="534" y2="214" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-dasharray="5,3"/><text x="538" y="218" fill="var(--text-primary)">sinal Hall (A0–A3)</text>
+<line x1="514" y1="234" x2="534" y2="234" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-dasharray="5,3"/><text x="538" y="238" fill="var(--text-primary)">I2C SDA / SCL</text>
+</g>
+</svg>
+<div class="tip">① Solde sempre os componentes menores primeiro (resistores e diodos). ② Verifique 5.00V na saída do LM2596 com multímetro antes de prosseguir. ③ O NÓ amarelo é o ponto onde pino 4 do PC817, R3 (pull-up) e D2 do Nano se encontram — ele deve estar sempre ligado ao +5V via R3.</div>
+</div>
+
+<!-- ═══════════ COCKPIT ═══════════ -->
+<div class="pnl" id="p1">
+<svg width="100%" viewBox="0 0 680 560" role="img">
+<title>Diagrama pictórico do Cockpit — estilo Fritzing</title>
+<desc>Ilustração do módulo Cockpit com OLED 2.42", MPU-6050, capacitores 100nF e borne KRE4-C, mostrando cada conexão com fios coloridos</desc>
+<defs>
+  <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <pattern id="ph2" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="5" r="1.2" fill="#8B7040" opacity="0.4"/>
+  </pattern>
+</defs>
+
+<rect x="10" y="10" width="400" height="540" rx="8" fill="#C8A84B" opacity="0.15"/>
+<rect x="10" y="10" width="400" height="540" rx="8" fill="url(#ph2)"/>
+<rect x="10" y="10" width="400" height="540" rx="8" fill="none" stroke="#A08030" stroke-width="2"/>
+<text x="420" y="22" font-family="var(--font-sans)" font-size="10" fill="var(--text-secondary)">COCKPIT</text>
+<text x="420" y="34" font-family="var(--font-sans)" font-size="9" fill="var(--text-muted)">pod 3D — coluna</text>
+
+<!-- Trilha +5V -->
+<rect x="16" y="14" width="388" height="6" rx="3" fill="#DC2626" opacity="0.85"/>
+<text x="408" y="20" font-family="var(--font-sans)" font-size="8" fill="#DC2626">+5V</text>
+<!-- Barramento SDA -->
+<rect x="16" y="22" width="388" height="5" rx="2" fill="#34D399" opacity="0.8"/>
+<text x="408" y="27" font-family="var(--font-sans)" font-size="8" fill="#34D399">SDA</text>
+<!-- Barramento SCL -->
+<rect x="16" y="29" width="388" height="5" rx="2" fill="#60A5FA" opacity="0.8"/>
+<text x="408" y="34" font-family="var(--font-sans)" font-size="8" fill="#60A5FA">SCL</text>
+<!-- Trilha GND -->
+<rect x="16" y="536" width="388" height="6" rx="3" fill="#1F2937" opacity="0.85"/>
+<text x="408" y="542" font-family="var(--font-sans)" font-size="8" fill="#374151">GND</text>
+
+<!-- KRE4-C (recepção) -->
+<rect x="20" y="60" width="70" height="90" rx="4" fill="#1A5C38"/>
+<g fill="#0F3D24">
+<rect x="24" y="64" width="28" height="16" rx="2"/>
+<rect x="24" y="82" width="28" height="16" rx="2"/>
+<rect x="24" y="100" width="28" height="16" rx="2"/>
+<rect x="24" y="118" width="28" height="16" rx="2"/>
+</g>
+<g font-family="var(--font-sans)" font-size="8" fill="white">
+<text x="38" y="76" text-anchor="middle">5V</text>
+<text x="38" y="94" text-anchor="middle">GND</text>
+<text x="38" y="112" text-anchor="middle">SDA</text>
+<text x="38" y="130" text-anchor="middle">SCL</text>
+</g>
+<text x="55" y="52" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">KRE4-C</text>
+<!-- fios KRE4-C → barras de bus -->
+<line x1="52" y1="60" x2="52" y2="17" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="52" cy="17" r="4" fill="#DC2626"/>
+<line x1="58" y1="148" x2="58" y2="538" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<circle cx="58" cy="538" r="3.5" fill="#1F2937"/>
+<line x1="64" y1="108" x2="64" y2="25" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+<circle cx="64" cy="25" r="3" fill="#34D399"/>
+<line x1="64" y1="126" x2="70" y2="32" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+<circle cx="70" cy="32" r="3" fill="#60A5FA"/>
+
+<!-- OLED 2.42" -->
+<rect x="130" y="60" width="180" height="120" rx="6" fill="#1D4ED8"/>
+<!-- tela negra -->
+<rect x="138" y="70" width="164" height="100" rx="4" fill="#020617"/>
+<!-- conteúdo simulado na tela -->
+<text x="175" y="100" font-family="var(--font-sans)" font-size="28" font-weight="700" fill="white">3</text>
+<text x="242" y="88" font-family="var(--font-sans)" font-size="8" fill="#60A5FA">RPM</text>
+<text x="242" y="100" font-family="var(--font-sans)" font-size="10" fill="white">3500</text>
+<text x="145" y="90" font-family="var(--font-sans)" font-size="8" fill="#34D399">G</text>
+<text x="145" y="102" font-family="var(--font-sans)" font-size="10" fill="white">+0.8</text>
+<!-- linhas do leque (simuladas) -->
+<g stroke="#60A5FA" stroke-width="1" opacity="0.6">
+<line x1="150" y1="160" x2="140" y2="120"/><line x1="157" y1="160" x2="148" y2="116"/>
+<line x1="164" y1="160" x2="157" y2="113"/><line x1="171" y1="160" x2="167" y2="111"/>
+<line x1="178" y1="160" x2="178" y2="110"/><line x1="185" y1="160" x2="189" y2="111"/>
+</g>
+<!-- pinos do OLED -->
+<g font-family="var(--font-sans)" font-size="8">
+<text x="138" y="194" fill="white">VCC</text>
+<text x="160" y="194" fill="white">GND</text>
+<text x="182" y="194" fill="white">SDA</text>
+<text x="204" y="194" fill="white">SCL</text>
+</g>
+<!-- pernas do OLED -->
+<line x1="143" y1="180" x2="143" y2="200" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="165" y1="180" x2="165" y2="200" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="187" y1="180" x2="187" y2="200" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="209" y1="180" x2="209" y2="200" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<!-- pontos de solda coloridos -->
+<circle cx="143" cy="204" r="4" fill="#DC2626" stroke="white" stroke-width="1"/>
+<circle cx="165" cy="204" r="4" fill="#1F2937" stroke="white" stroke-width="1"/>
+<circle cx="187" cy="204" r="4" fill="#34D399" stroke="white" stroke-width="1"/>
+<circle cx="209" cy="204" r="4" fill="#60A5FA" stroke="white" stroke-width="1"/>
+<text x="220" y="50" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">OLED 2.42" SSD1309</text>
+<text x="220" y="62" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="var(--text-secondary)">addr I2C: 0x3C</text>
+
+<!-- Cap 100nF OLED (colado nos pinos VCC/GND do módulo) -->
+<ellipse cx="320" cy="105" rx="18" ry="14" fill="#F59E0B"/>
+<ellipse cx="320" cy="105" rx="13" ry="9" fill="#D97706"/>
+<text x="320" y="109" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">100nF</text>
+<line x1="310" y1="119" x2="143" y2="200" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,2"/>
+<line x1="330" y1="119" x2="165" y2="200" stroke="#1F2937" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="320" y="92" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">cap local</text>
+<text x="320" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="var(--text-muted)">soldar nos pinos</text>
+
+<!-- fios OLED → baramentos -->
+<line x1="143" y1="60" x2="143" y2="17" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="143" cy="17" r="4" fill="#DC2626"/>
+<line x1="165" y1="204" x2="165" y2="538" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.5"/>
+<line x1="187" y1="60" x2="187" y2="25" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+<circle cx="187" cy="25" r="3.5" fill="#34D399"/>
+<line x1="209" y1="60" x2="209" y2="32" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+<circle cx="209" cy="32" r="3.5" fill="#60A5FA"/>
+
+<!-- MPU-6050 -->
+<rect x="130" y="300" width="180" height="120" rx="6" fill="#1D4ED8" opacity="0.8"/>
+<rect x="138" y="308" width="164" height="104" rx="4" fill="#1B4332"/>
+<!-- chip MPU -->
+<rect x="190" y="330" width="80" height="50" rx="2" fill="#111827"/>
+<text x="230" y="353" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="white">MPU-6050</text>
+<text x="230" y="366" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">Acelerômetro</text>
+<!-- eixo X indicado -->
+<line x1="145" y1="345" x2="188" y2="345" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" marker-end="url(#a2)"/>
+<text x="165" y="340" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#FCD34D">eixo X</text>
+<text x="165" y="352" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#FCD34D">→ frente</text>
+<!-- pinos MPU -->
+<g font-family="var(--font-sans)" font-size="8">
+<text x="138" y="424" fill="white">VCC</text>
+<text x="160" y="424" fill="white">GND</text>
+<text x="182" y="424" fill="white">SDA</text>
+<text x="204" y="424" fill="white">SCL</text>
+<text x="226" y="424" fill="#FCA5A5">AD0</text>
+</g>
+<line x1="143" y1="410" x2="143" y2="430" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="165" y1="410" x2="165" y2="430" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="187" y1="410" x2="187" y2="430" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="209" y1="410" x2="209" y2="430" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<line x1="231" y1="410" x2="231" y2="430" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+<circle cx="143" cy="434" r="4" fill="#DC2626" stroke="white" stroke-width="1"/>
+<circle cx="165" cy="434" r="4" fill="#1F2937" stroke="white" stroke-width="1"/>
+<circle cx="187" cy="434" r="4" fill="#34D399" stroke="white" stroke-width="1"/>
+<circle cx="209" cy="434" r="4" fill="#60A5FA" stroke="white" stroke-width="1"/>
+<circle cx="231" cy="434" r="4" fill="#DC2626" stroke="white" stroke-width="1"/>
+
+<!-- AD0 → GND (fio curto, destaque crítico) -->
+<path d="M231 438 Q255 470 165 470 L165 440" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+<rect x="240" y="455" width="110" height="28" rx="4" fill="#7F1D1D"/>
+<text x="295" y="466" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="white">AD0 → GND</text>
+<text x="295" y="478" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#FCA5A5">OBRIGATÓRIO!</text>
+<text x="220" y="292" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">MPU-6050</text>
+<text x="220" y="304" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="var(--text-secondary)">addr I2C: 0x68 (AD0=GND)</text>
+
+<!-- Cap 100nF MPU -->
+<ellipse cx="320" cy="355" rx="18" ry="14" fill="#F59E0B"/>
+<ellipse cx="320" cy="355" rx="13" ry="9" fill="#D97706"/>
+<text x="320" y="359" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="white">100nF</text>
+<line x1="310" y1="369" x2="143" y2="430" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,2"/>
+<line x1="330" y1="369" x2="165" y2="430" stroke="#1F2937" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="320" y="342" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">cap local</text>
+
+<!-- fios MPU → baramentos -->
+<line x1="143" y1="300" x2="143" y2="17" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.6"/>
+<line x1="165" y1="434" x2="165" y2="538" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-dasharray="2,2" opacity="0.5"/>
+<line x1="187" y1="300" x2="187" y2="25" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.7"/>
+<line x1="209" y1="300" x2="209" y2="32" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.7"/>
+
+<!-- Legenda -->
+<rect x="420" y="60" width="255" height="160" rx="6" fill="var(--surface-1)" stroke="var(--border)" stroke-width="0.5" opacity="0.9"/>
+<text x="547" y="78" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">Legenda</text>
+<g font-family="var(--font-sans)" font-size="10">
+<line x1="430" y1="94" x2="450" y2="94" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/><text x="454" y="98" fill="var(--text-primary)">+5V</text>
+<line x1="430" y1="114" x2="450" y2="114" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/><text x="454" y="118" fill="var(--text-primary)">GND</text>
+<line x1="430" y1="134" x2="450" y2="134" stroke="#34D399" stroke-width="2" stroke-linecap="round"/><text x="454" y="138" fill="var(--text-primary)">SDA (I2C dados)</text>
+<line x1="430" y1="154" x2="450" y2="154" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/><text x="454" y="158" fill="var(--text-primary)">SCL (I2C clock)</text>
+<line x1="430" y1="174" x2="450" y2="174" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-dasharray="4,2"/><text x="454" y="178" fill="#DC2626">AD0 → GND (crítico!)</text>
+<line x1="430" y1="194" x2="450" y2="194" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,2"/><text x="454" y="198" fill="var(--text-primary)">cap 100nF local</text>
+</g>
+</svg>
+<div class="tip">Os dois módulos (OLED e MPU-6050) compartilham o mesmo barramento I2C — os fios SDA e SCL ligam em paralelo nos dois. O cap 100nF de cada módulo deve ser soldado diretamente nos pinos VCC e GND do próprio módulo, não na placa central.</div>
+</div>
+
+<!-- ═══════════ PCB HALL ═══════════ -->
+<div class="pnl" id="p2">
+<svg width="100%" viewBox="0 0 680 540" role="img">
+<title>Diagrama pictórico da PCB Hall — estilo Fritzing</title>
+<desc>Ilustração dos 4 sensores AH3503 com ímãs de neodímio, trilhas de sinal coloridas e borne KRE3-H para conexão ao cabo manga blindado</desc>
+<defs>
+  <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <pattern id="ph3" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="5" r="1.2" fill="#8B7040" opacity="0.4"/>
+  </pattern>
+</defs>
+
+<rect x="10" y="10" width="430" height="520" rx="8" fill="#C8A84B" opacity="0.15"/>
+<rect x="10" y="10" width="430" height="520" rx="8" fill="url(#ph3)"/>
+<rect x="10" y="10" width="430" height="520" rx="8" fill="none" stroke="#A08030" stroke-width="2"/>
+<text x="450" y="22" font-family="var(--font-sans)" font-size="10" fill="var(--text-secondary)">PCB HALL</text>
+<text x="450" y="34" font-family="var(--font-sans)" font-size="9" fill="var(--text-muted)">câmbio / trambulador</text>
+
+<!-- Trilha +5V topo -->
+<rect x="16" y="14" width="418" height="6" rx="3" fill="#DC2626" opacity="0.85"/>
+<text x="438" y="20" font-family="var(--font-sans)" font-size="8" fill="#DC2626">+5V</text>
+<!-- Trilha GND base -->
+<rect x="16" y="516" width="418" height="6" rx="3" fill="#1F2937" opacity="0.85"/>
+<text x="438" y="522" font-family="var(--font-sans)" font-size="8" fill="#374151">GND</text>
+<!-- Trilhas de sinal (4 horizontais coloridas) -->
+<rect x="110" y="240" width="330" height="5" rx="2" fill="#34D399" opacity="0.85"/>
+<rect x="110" y="256" width="330" height="5" rx="2" fill="#3B82F6" opacity="0.85"/>
+<rect x="110" y="272" width="330" height="5" rx="2" fill="#F59E0B" opacity="0.85"/>
+<rect x="110" y="288" width="330" height="5" rx="2" fill="#9CA3AF" opacity="0.85"/>
+<text x="444" y="244" font-family="var(--font-sans)" font-size="8" fill="#34D399">H0→A0</text>
+<text x="444" y="260" font-family="var(--font-sans)" font-size="8" fill="#3B82F6">H3→A1</text>
+<text x="444" y="276" font-family="var(--font-sans)" font-size="8" fill="#F59E0B">H1→A2</text>
+<text x="444" y="292" font-family="var(--font-sans)" font-size="8" fill="#9CA3AF">H2→A3</text>
+
+<!-- KRE3-H (6 pinos, recepção do cabo manga) -->
+<rect x="20" y="180" width="70" height="130" rx="4" fill="#1A5C38"/>
+<g fill="#0F3D24">
+<rect x="24" y="186" width="28" height="16" rx="2"/>
+<rect x="24" y="204" width="28" height="16" rx="2"/>
+<rect x="24" y="222" width="28" height="16" rx="2"/>
+<rect x="24" y="240" width="28" height="16" rx="2"/>
+<rect x="24" y="258" width="28" height="16" rx="2"/>
+<rect x="24" y="276" width="28" height="16" rx="2"/>
+</g>
+<g font-family="var(--font-sans)" font-size="8" fill="white">
+<text x="38" y="198" text-anchor="middle">5V</text>
+<text x="38" y="216" text-anchor="middle">GND</text>
+<text x="38" y="234" text-anchor="middle">H0</text>
+<text x="38" y="252" text-anchor="middle">H3</text>
+<text x="38" y="270" text-anchor="middle">H1</text>
+<text x="38" y="288" text-anchor="middle">H2</text>
+</g>
+<text x="55" y="170" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">KRE3-H</text>
+<text x="55" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">cabo manga</text>
+<!-- cabo manga saindo do KRE (visual) -->
+<rect x="14" y="220" width="6" height="80" rx="3" fill="#374151"/>
+<line x1="17" y1="220" x2="17" y2="300" stroke="#DC2626" stroke-width="1"/>
+<line x1="17" y1="220" x2="17" y2="300" stroke="#1F2937" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+
+<!-- fios KRE3-H → trilhas -->
+<line x1="52" y1="180" x2="52" y2="17" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="52" cy="17" r="4" fill="#DC2626"/>
+<line x1="60" y1="310" x2="60" y2="518" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<circle cx="60" cy="518" r="3.5" fill="#1F2937"/>
+<line x1="90" y1="230" x2="110" y2="243" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="110" cy="243" r="3.5" fill="#34D399"/>
+<line x1="90" y1="248" x2="110" y2="259" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="110" cy="259" r="3.5" fill="#3B82F6"/>
+<line x1="90" y1="266" x2="110" y2="275" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="110" cy="275" r="3.5" fill="#F59E0B"/>
+<line x1="90" y1="284" x2="110" y2="291" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="110" cy="291" r="3.5" fill="#9CA3AF"/>
+
+<!-- SENSOR HALL0 — 1ª marcha (sup esq) -->
+<!-- corpo TO-92 (semicilindro) -->
+<path d="M150 70 L230 70 L230 130 Q190 145 150 130 Z" fill="#1A1A1A"/>
+<rect x="150" y="110" width="80" height="20" rx="2" fill="#111"/>
+<text x="190" y="98" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="white">AH3503</text>
+<text x="190" y="112" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#34D399">HALL0</text>
+<text x="190" y="124" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">→ A0 · 1ª</text>
+<!-- 3 pinos V O G -->
+<line x1="164" y1="130" x2="164" y2="160" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190" y1="130" x2="190" y2="160" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="216" y1="130" x2="216" y2="160" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="164" cy="164" r="5" fill="#DC2626" stroke="white" stroke-width="1.5"/>
+<circle cx="190" cy="164" r="5" fill="#34D399" stroke="white" stroke-width="1.5"/>
+<circle cx="216" cy="164" r="5" fill="#1F2937" stroke="white" stroke-width="1.5"/>
+<text x="164" y="178" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#DC2626">VCC</text>
+<text x="190" y="178" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#34D399">OUT</text>
+<text x="216" y="178" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">GND</text>
+<!-- VCC → trilha 5V -->
+<line x1="164" y1="70" x2="164" y2="17" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="164" cy="17" r="4" fill="#DC2626"/>
+<!-- OUT → trilha H0 -->
+<line x1="190" y1="164" x2="190" y2="243" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="190" cy="243" r="4" fill="#34D399"/>
+<!-- GND → trilha GND -->
+<line x1="216" y1="164" x2="216" y2="518" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.4"/>
+<text x="190" y="60" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">HALL0 — 1ª marcha</text>
+
+<!-- ÍMÃS (entre os sensores, na haste do trambulador) -->
+<rect x="260" y="165" width="30" height="150" rx="15" fill="#374151" opacity="0.2" stroke="#6B7280" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="275" y="230" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-muted)">N</text>
+<text x="275" y="244" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-muted)">3</text>
+<text x="275" y="258" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-muted)">5</text>
+<text x="275" y="155" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">ímã</text>
+<text x="275" y="165" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">na</text>
+<text x="275" y="175" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">haste</text>
+
+<!-- SENSOR HALL3 — 5ª marcha (sup dir) -->
+<path d="M310 70 L390 70 L390 130 Q350 145 310 130 Z" fill="#1A1A1A"/>
+<rect x="310" y="110" width="80" height="20" rx="2" fill="#111"/>
+<text x="350" y="98" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="white">AH3503</text>
+<text x="350" y="112" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#3B82F6">HALL3</text>
+<text x="350" y="124" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">→ A1 · 5ª</text>
+<line x1="324" y1="130" x2="324" y2="160" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="350" y1="130" x2="350" y2="160" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="376" y1="130" x2="376" y2="160" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="324" cy="164" r="5" fill="#DC2626" stroke="white" stroke-width="1.5"/>
+<circle cx="350" cy="164" r="5" fill="#3B82F6" stroke="white" stroke-width="1.5"/>
+<circle cx="376" cy="164" r="5" fill="#1F2937" stroke="white" stroke-width="1.5"/>
+<text x="324" y="178" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#DC2626">VCC</text>
+<text x="350" y="178" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#3B82F6">OUT</text>
+<text x="376" y="178" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">GND</text>
+<line x1="324" y1="70" x2="324" y2="17" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="324" cy="17" r="4" fill="#DC2626"/>
+<line x1="350" y1="164" x2="350" y2="259" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="259" r="4" fill="#3B82F6"/>
+<line x1="376" y1="164" x2="376" y2="518" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.4"/>
+<text x="350" y="60" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">HALL3 — 5ª marcha</text>
+
+<!-- SENSOR HALL1 — 2ª marcha (inf esq) -->
+<path d="M150 350 L230 350 L230 410 Q190 425 150 410 Z" fill="#1A1A1A"/>
+<rect x="150" y="390" width="80" height="20" rx="2" fill="#111"/>
+<text x="190" y="378" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="white">AH3503</text>
+<text x="190" y="392" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#F59E0B">HALL1</text>
+<text x="190" y="404" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">→ A2 · 2ª</text>
+<line x1="164" y1="410" x2="164" y2="440" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190" y1="410" x2="190" y2="440" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="216" y1="410" x2="216" y2="440" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="164" cy="444" r="5" fill="#DC2626" stroke="white" stroke-width="1.5"/>
+<circle cx="190" cy="444" r="5" fill="#F59E0B" stroke="white" stroke-width="1.5"/>
+<circle cx="216" cy="444" r="5" fill="#1F2937" stroke="white" stroke-width="1.5"/>
+<text x="164" y="458" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#DC2626">VCC</text>
+<text x="190" y="458" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#F59E0B">OUT</text>
+<text x="216" y="458" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">GND</text>
+<line x1="164" y1="350" x2="164" y2="17" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.5"/>
+<line x1="190" y1="444" x2="190" y2="275" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="190" cy="275" r="4" fill="#F59E0B"/>
+<line x1="216" y1="444" x2="216" y2="518" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.35"/>
+<text x="190" y="342" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">HALL1 — 2ª marcha</text>
+
+<!-- SENSOR HALL2 — Ré (inf dir) -->
+<path d="M310 350 L390 350 L390 410 Q350 425 310 410 Z" fill="#1A1A1A"/>
+<rect x="310" y="390" width="80" height="20" rx="2" fill="#111"/>
+<text x="350" y="378" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="white">AH3503</text>
+<text x="350" y="392" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#9CA3AF">HALL2</text>
+<text x="350" y="404" text-anchor="middle" font-family="var(--font-sans)" font-size="7" fill="#9CA3AF">→ A3 · Ré</text>
+<line x1="324" y1="410" x2="324" y2="440" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="350" y1="410" x2="350" y2="440" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="376" y1="410" x2="376" y2="440" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="324" cy="444" r="5" fill="#DC2626" stroke="white" stroke-width="1.5"/>
+<circle cx="350" cy="444" r="5" fill="#9CA3AF" stroke="white" stroke-width="1.5"/>
+<circle cx="376" cy="444" r="5" fill="#1F2937" stroke="white" stroke-width="1.5"/>
+<text x="324" y="458" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#DC2626">VCC</text>
+<text x="350" y="458" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="#9CA3AF">OUT</text>
+<text x="376" y="458" text-anchor="middle" font-family="var(--font-sans)" font-size="8" fill="var(--text-secondary)">GND</text>
+<line x1="324" y1="350" x2="324" y2="17" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-dasharray="2,2" opacity="0.4"/>
+<line x1="350" y1="444" x2="350" y2="291" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="350" cy="291" r="4" fill="#9CA3AF"/>
+<line x1="376" y1="444" x2="376" y2="518" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2,2" opacity="0.35"/>
+<text x="350" y="342" text-anchor="middle" font-family="var(--font-sans)" font-size="9" font-weight="500" fill="var(--text-primary)">HALL2 — marcha à Ré</text>
+
+<!-- Legenda -->
+<rect x="450" y="60" width="225" height="220" rx="6" fill="var(--surface-1)" stroke="var(--border)" stroke-width="0.5" opacity="0.9"/>
+<text x="562" y="78" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">Legenda</text>
+<g font-family="var(--font-sans)" font-size="10">
+<line x1="460" y1="94" x2="480" y2="94" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/><text x="484" y="98" fill="var(--text-primary)">+5V (VCC sensores)</text>
+<line x1="460" y1="114" x2="480" y2="114" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/><text x="484" y="118" fill="var(--text-primary)">GND</text>
+<line x1="460" y1="134" x2="480" y2="134" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/><text x="484" y="138" fill="#34D399">HALL0 → A0 (1ª)</text>
+<line x1="460" y1="154" x2="480" y2="154" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/><text x="484" y="158" fill="#3B82F6">HALL3 → A1 (5ª)</text>
+<line x1="460" y1="174" x2="480" y2="174" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/><text x="484" y="178" fill="#F59E0B">HALL1 → A2 (2ª)</text>
+<line x1="460" y1="194" x2="480" y2="194" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/><text x="484" y="198" fill="var(--text-secondary)">HALL2 → A3 (Ré)</text>
+<circle cx="470" cy="214" r="5" fill="#34D399" stroke="white" stroke-width="1"/>
+<text x="484" y="218" fill="var(--text-primary)">pino OUT (sinal)</text>
+<circle cx="470" cy="234" r="5" fill="#DC2626" stroke="white" stroke-width="1"/>
+<text x="484" y="238" fill="var(--text-primary)">pino VCC</text>
+<circle cx="470" cy="254" r="5" fill="#1F2937" stroke="white" stroke-width="1"/>
+<text x="484" y="258" fill="var(--text-primary)">pino GND</text>
+</g>
+
+<!-- nota pinos AH3503 -->
+<rect x="450" y="295" width="225" height="130" rx="6" fill="var(--surface-1)" stroke="var(--border)" stroke-width="0.5" opacity="0.9"/>
+<text x="562" y="312" text-anchor="middle" font-family="var(--font-sans)" font-size="10" font-weight="500" fill="var(--text-primary)">AH3503 — pinagem</text>
+<text x="562" y="328" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="var(--text-secondary)">flat package TO-92S</text>
+<!-- desenho do chip de frente -->
+<path d="M490 345 L630 345 L630 385 Q560 400 490 385 Z" fill="#1A1A1A"/>
+<text x="560" y="368" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="white">AH3503 (lado plano)</text>
+<line x1="510" y1="385" x2="510" y2="408" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+<line x1="560" y1="385" x2="560" y2="408" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+<line x1="610" y1="385" x2="610" y2="408" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+<circle cx="510" cy="412" r="6" fill="#DC2626" stroke="white" stroke-width="1.5"/>
+<circle cx="560" cy="412" r="6" fill="#34D399" stroke="white" stroke-width="1.5"/>
+<circle cx="610" cy="412" r="6" fill="#1F2937" stroke="white" stroke-width="1.5"/>
+<text x="510" y="426" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="#DC2626">VCC</text>
+<text x="560" y="426" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="#34D399">OUT</text>
+<text x="610" y="426" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="var(--text-secondary)">GND</text>
+</svg>
+<div class="tip">O AH3503 tem formato TO-92 (igual a um transistor). De frente para o lado PLANO: perna esquerda = VCC (+5V), perna central = OUT (sinal), perna direita = GND. A malha do cabo manga deve ser aterrada apenas na Central Elétrica — nunca aqui.</div>
+</div>
+
+<script>
+function sw(i){
+  ['p0','p1','p2'].forEach((id,j)=>{
+    document.getElementById(id).style.display=j===i?'block':'none';
+    document.querySelectorAll('.tab')[j].classList.toggle('on',j===i);
+  });
+}
+</script>
